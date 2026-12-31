@@ -1834,12 +1834,17 @@ window.__ModuleLoader__.load({
       };
       const offscreen = (r, vw, vh) => r.left >= vw || r.top >= vh || r.right <= 0 || r.bottom <= 0;
       const clamp = (v, max) => Math.max(0, Math.min(v, max));
+      // 0.4.0+: the host's dockkit floating pane (position:fixed, can sit over any edge) and the
+      // native right-side panel's open state. Older host panels (data-dsh-panel etc.) stay listed.
+      const FLOAT_SEL = '[data-dockkit-float]';
+      const RIGHT_PANEL_SEL = '[data-sidebar-right-panel][data-sidebar-right-open]';
+      const SHELL_BOTTOM_SEL = '[data-shell-bottom]';
       function measure() {
         const vp = viewport();
         const vw = vp.w; const vh = vp.h;
         if (!vw || !vh || !el) return { right: 0, bottom: 0, vw: vw, vh: vh };
         let right = 0; let bottom = 0;
-        const nodes = styleOf('[data-rightbar-col],[data-rightbar-col] [data-sidebar-right-panel],[data-dsh-bottom-panel],[data-dsh-panel-host] [data-dsh-panel],[data-dsh-panel-host] [data-floating-window]');
+        const nodes = styleOf('[data-rightbar-col],[data-rightbar-col] [data-sidebar-right-panel],[data-dsh-bottom-panel],[data-dsh-panel-host] [data-dsh-panel],[data-dsh-panel-host] [data-floating-window],' + RIGHT_PANEL_SEL + ',' + FLOAT_SEL + ',' + SHELL_BOTTOM_SEL);
         for (const node of nodes) {
           try {
             if (node === el || isHostShell(node)) continue;
@@ -1864,6 +1869,17 @@ window.__ModuleLoader__.load({
             if (r.right >= vw - EDGE && r.left >= vw * 0.25 && r.width >= MIN_EDGE_PANEL && r.height >= vh * TALL_RIGHT) {
               right = Math.max(right, clamp(vw - r.left, vw));
               continue;
+            }
+            // 0.4.0+ native right panel in push mode: an open panel occupies the right edge (its left edge
+            // shrinks the backdrop). Fullscreen mode (data-sidebar-right-panel="fullscreen") is an overlay
+            // and falls through to the generic docking/float heuristics below.
+            if (typeof node.matches === 'function' && node.matches(RIGHT_PANEL_SEL)) {
+              const mode = node.getAttribute('data-sidebar-right-panel') || '';
+              if (mode !== 'fullscreen') {
+                const rp = rectOf(node);
+                if (rp && rp.width > 0.5 && rp.height > 0.5 && !offscreen(rp, vw, vh)) right = Math.max(right, clamp(vw - rp.left, vw));
+                continue;
+              }
             }
           } catch (e) { /* one bad node never breaks the measure */ }
         }
@@ -1923,7 +1939,7 @@ window.__ModuleLoader__.load({
       const canRO = typeof ResizeObserver === 'function';
       const canMO = typeof MutationObserver === 'function';
       const roCandidates = () => {
-        const list = styleOf('[data-rightbar-col],[data-sidebar-right-panel],[data-dsh-panel],[data-floating-window],[data-dsh-bottom-panel]');
+        const list = styleOf('[data-rightbar-col],[data-sidebar-right-panel],[data-dsh-panel],[data-floating-window],[data-dsh-bottom-panel],' + FLOAT_SEL);
         try { if (doc && doc.body && list.indexOf(doc.body) < 0) list.push(doc.body); } catch (e) { /* ignore */ }
         return list;
       };
@@ -1945,8 +1961,8 @@ window.__ModuleLoader__.load({
       let mo = null;
       if (canMO && doc) {
         try {
-          const TRACKED_ATTRS = ['data-rightbar-col', 'data-rightbar-collapsed', 'data-dsh-panel', 'data-dsh-bottom-panel', 'data-floating-window', 'data-animating', 'hidden'];
-          const PANEL_SEL = '[data-rightbar-col],[data-sidebar-right-panel],[data-dsh-panel],[data-floating-window],[data-dsh-bottom-panel]';
+          const TRACKED_ATTRS = ['data-rightbar-col', 'data-rightbar-collapsed', 'data-dsh-panel', 'data-dsh-bottom-panel', 'data-floating-window', 'data-animating', 'hidden', 'data-sidebar-right-open', 'data-sidebar-right-panel', 'data-dockkit-float'];
+          const PANEL_SEL = '[data-rightbar-col],[data-sidebar-right-panel],[data-dsh-panel],[data-floating-window],[data-dsh-bottom-panel],[data-dockkit-float],[data-shell-bottom]';
           const isPanelish = (n) => { try { if (!n || n.nodeType !== 1 || typeof n.matches !== 'function') return false; if (n.matches(PANEL_SEL)) return true; return typeof n.querySelector === 'function' && !!n.querySelector(PANEL_SEL); } catch (e) { return false; } };
           mo = new MutationObserver((records) => {
             if (disposed) return;
@@ -1970,7 +1986,7 @@ window.__ModuleLoader__.load({
               settleFromNow();
             } catch (e) { try { schedule(); } catch (e2) { /* ignore */ } }
           });
-          const opt = { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'hidden', 'data-rightbar-col', 'data-rightbar-collapsed', 'data-dsh-panel', 'data-dsh-bottom-panel', 'data-floating-window', 'data-animating', 'data-dragging'] };
+          const opt = { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'hidden', 'data-rightbar-col', 'data-rightbar-collapsed', 'data-dsh-panel', 'data-dsh-bottom-panel', 'data-floating-window', 'data-animating', 'data-dragging', 'data-sidebar-right-open', 'data-sidebar-right-panel', 'data-dockkit-float'] };
           const root = doc.body || doc.documentElement;
           if (root) mo.observe(root, opt);
           try { if (doc.documentElement && doc.documentElement !== root) mo.observe(doc.documentElement, { attributes: true, attributeFilter: opt.attributeFilter }); } catch (e) { /* ignore */ }

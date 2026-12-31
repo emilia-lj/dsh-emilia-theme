@@ -1,6 +1,6 @@
 {
   "name": "dsh-emilia-theme",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "description": "Dress the DeepSeek Harness web shell in Emilia's look: a magic-factor boot screen with 28 snow crystals and an HD 2018 birthday-dress illustration; six built-in colour families (crystal violet by default) plus six resident palette swatches on the dock for instant, persisted switching; arbitrary base and five-mood colour pickers with automatically derived light/dark palettes and readability correction; up to 24 named custom palettes (rename, two-step delete); optional per-mood palettes with about 0.75 s colour transitions across the host tokens; one full-screen backdrop shared by every page that gives way to right-side and bottom panels, with ten built-in backgrounds and no uploads: the 2018 birthday illustration, eight switchable character portrait backdrops ordered by year (2019-2026) that share the default hero's stage geometry (same height, left edge and bottom edge), and the aurora; aurora and embers behind 32 star crystals (six-pointed snowflakes) falling and spinning one by one — 32 distinct fall durations (38–86 s) with negative-delay phases, inner paths spinning at 46 s / 64 s reverse, hover pauses one crystal's fall and spin, mood phases scale each fall duration and delay, reduced motion or a hidden page stops them, 48 drifting snow particles randomized once per mount and ten fireflies on pure-CSS curved routes; no pulsing on decorative lights; a five-state breathing composer ring, also visible with an empty composer under Deep PTC, plus an outer glow halo on the disabled Deep PTC send button (opacity only, never re-enabling it); frosted-glass character-library cards; a picture-free sidebar wash; a composer dock with live per-session token usage; and a dress-up panel with an uploadable avatar library (user-supplied 320x200 default portrait, IndexedDB pictures, localStorage metadata), whole-look presets, rename/delete with confirmation and a reset that only resets the current pick.",
   "type": "module",
   "license": "MIT",
@@ -57,7 +57,7 @@
   ],
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.3.0-rc.1 <0.4.0"
+    "dsh": ">=0.3.0-rc.1 <0.5.0"
   },
   "dsh": {
     "bundle": {

@@ -58,7 +58,7 @@ dsh plugin --profile web add dsh-emilia-theme
 
 | Item | Requirement |
 |---|---|
-| DSH | `>=0.3.0-rc.1 <0.4.0` (verified 0.3.0-rc.4) |
+| DSH | `>=0.3.0-rc.1 <0.5.0` (verified 0.4.0-rc.2) |
 | Node.js | `>=20` |
 | Platform | Web UI only |
 | Browser | a recent version with canvas, `localStorage`, IndexedDB, WebP and CSS container queries (`@property` unsupported → instant colour switches) |

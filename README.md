@@ -6,7 +6,7 @@
     <a href="https://www.npmjs.com/package/dsh-emilia-theme"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-emilia-theme" /></a>
     <a href="https://www.npmjs.com/package/dsh-emilia-theme"><img alt="npm downloads" src="https://img.shields.io/npm/dm/dsh-emilia-theme" /></a>
     <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" /></a>
-    <img alt="DSH 0.3.x" src="https://img.shields.io/badge/DSH-0.3.x-4d6bfe" />
+    <img alt="DSH 0.3.x - 0.4.x" src="https://img.shields.io/badge/DSH-0.3.x_--_0.4.x-4d6bfe" />
   </p>
   <p>🌏 <b>中文</b> · <a href="./README.en.md">English</a></p>
 </div>
@@ -99,7 +99,7 @@ dsh plugin --profile web add <你的项目路径>
 
 ## 兼容性
 
-- DSH：`>=0.3.0-rc.1 <0.4.0`（实测 `0.3.0-rc.4`）
+- DSH：`>=0.3.0-rc.1 <0.5.0`（实测 `0.4.0-rc.2`；0.3.x 兼容 `0.3.0-rc.4` 起的旧范围不变）
 - Node.js：`>=20`（本机实测 v26.2.0）
 - 平台：仅 Web 界面（`dsh.client.platform = "web"`）
 - 浏览器：建议使用支持 canvas、`localStorage`、IndexedDB、WebP 与 CSS 容器查询的现代浏览器（Chrome / Edge / Firefox / Safari 的近期版本）；不支持 `@property` 的浏览器上颜色切换为瞬时完成，其余功能不受影响

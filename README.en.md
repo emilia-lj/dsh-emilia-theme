@@ -6,7 +6,7 @@
     <a href="https://www.npmjs.com/package/dsh-emilia-theme"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-emilia-theme" /></a>
     <a href="https://www.npmjs.com/package/dsh-emilia-theme"><img alt="npm downloads" src="https://img.shields.io/npm/dm/dsh-emilia-theme" /></a>
     <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" /></a>
-    <img alt="DSH 0.3.x" src="https://img.shields.io/badge/DSH-0.3.x-4d6bfe" />
+    <img alt="DSH 0.3.x - 0.4.x" src="https://img.shields.io/badge/DSH-0.3.x_--_0.4.x-4d6bfe" />
   </p>
   <p>🌏 <a href="./README.md">中文</a> · <b>English</b></p>
 </div>
@@ -99,7 +99,7 @@ dsh plugin --profile web add <path-to-your-project>
 
 ## Compatibility
 
-- DSH: `>=0.3.0-rc.1 <0.4.0` (verified on `0.3.0-rc.4`)
+- DSH: `>=0.3.0-rc.1 <0.5.0` (verified on `0.4.0-rc.2`; the 0.3.x range from `0.3.0-rc.4` is unchanged)
 - Node.js: `>=20` (verified on v26.2.0)
 - Platform: web UI only (`dsh.client.platform = "web"`)
 - Browser: a recent browser with canvas, `localStorage`, IndexedDB, WebP and CSS container queries (recent Chrome / Edge / Firefox / Safari); where `@property` is unsupported colour changes are instant, and nothing else changes

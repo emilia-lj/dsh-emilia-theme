@@ -58,7 +58,7 @@ dsh plugin --profile web add dsh-emilia-theme
 
 | 项目 | 要求 |
 |---|---|
-| DSH | `>=0.3.0-rc.1 <0.4.0`（实测 0.3.0-rc.4） |
+| DSH | `>=0.3.0-rc.1 <0.5.0`（实测 0.4.0-rc.2） |
 | Node.js | `>=20` |
 | 平台 | 仅 Web 界面 |
 | 浏览器 | 支持 canvas、`localStorage` 与 WebP 的近期版本 |
